@@ -1,0 +1,73 @@
+catalog = []
+
+def add_book():
+    title = input("Кітап атауын енгізіңіз: ").strip()
+    if not title:
+        print("Қате: Кітап атауы бос болмауы керек!")
+        return
+    # Қайталануды тексеру
+    for book in catalog:
+        if book["title"].lower() == title.lower():
+            print("Қате: Бұл кітап каталогта бұрыннан бар!")
+            return
+    catalog.append({"title": title, "status": "қолжетімді"})
+    print(f"'{title}' кітабы сәтті қосылды.")
+
+def search_book():
+    query = input("Іздеу үшін кітап атауын жазыңыз: ").strip().lower()
+    if not query:
+        print("Қате: Іздеу сөзі бос болмауы керек!")
+        return
+    found = [b for b in catalog if query in b["title"].lower()]
+    if found:
+        print("\nТабылған кітаптар:")
+        for b in found:
+            print(f"- {b['title']} ({b['status']})")
+    else:
+        print("Мұндай кітап табылмады.")
+
+def update_status():
+    title = input("Мәртебесін өзгерту керек кітаптың дәл атауын жазыңыз: ").strip().lower()
+    for book in catalog:
+        if book["title"].lower() == title:
+            new_status = input("Жаңа мәртебесін таңдаңыз (1 - қолжетімді, 2 - берілген): ").strip()
+            if new_status == "1":
+                book["status"] = "қолжетімді"
+                print("Мәртебе 'қолжетімді' болып жаңартылды.")
+            elif new_status == "2":
+                book["status"] = "берілген"
+                print("Мәртебе 'берілген' болып жаңартылды.")
+            else:
+                print("Қате: Тек 1 немесе 2 санын таңдаңыз!")
+            return
+    print("Қате: Мұндай кітап каталогтан табылмады.")
+
+def show_stats():
+    total = len(catalog)
+    available = sum(1 for b in catalog if b["status"] == "қолжетімді")
+    issued = total - available
+    print("\n--- Каталог есебі ---")
+    print(f"Барлық кітаптар: {total}")
+    print(f"Қолжетімді кітаптар: {available}")
+    print(f"Берілген кітаптар: {issued}")
+    if total > 0:
+        print("\nТізім:")
+        for idx, b in enumerate(catalog, 1):
+            print(f"{idx}. {b['title']} — [{b['status']}]")
+
+while True:
+    print("\n1. Кітап қосу | 2. Іздеу | 3. Мәртебені түзету | 4. Нәтижені шығару | 0. Шығу")
+    choice = input("Әрекетті таңдаңыз: ").strip()
+    if choice == "1":
+        add_book()
+    elif choice == "2":
+        search_book()
+    elif choice == "3":
+        update_status()
+    elif choice == "4":
+        show_stats()
+    elif choice == "0":
+        print("Бағдарлама аяқталды.")
+        break
+    else:
+        print("Қате: Мәзірдегі дұрыс санды енгізіңіз!")
